@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Чип-тюнинг | Chipzone.pro | Увеличение мощности до 35%</title>
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #111;
+            background-color: #f5f7fb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: #0a0f1c;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #ff6a00;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .header-phone {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .header-phone a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .header-phone a:hover {
+            color: #ff6a00;
+        }
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-icon:hover {
+            background: #ff6a00;
+            transform: translateY(-3px);
+        }
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+        .cta-btn {
+            background: #ff6a00;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+            box-shadow: 0 4px 10px rgba(255,106,0,0.3);
+        }
+        .cta-btn:hover {
+            background: #e05e00;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0a0f1c 0%, #1b2335 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            color: #ff6a00;
+            border-bottom: 3px solid #ff6a00;
+        }
+        .hero-benefits {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .hero-benefits div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+        .hero-form {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+        }
+        .hero-form h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+        .hero-form input, .hero-form select {
+            width: 100%;
+            padding: 14px 20px;
+            margin: 12px 0;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+        }
+        .hero-form button {
+            width: 100%;
+        }
+        .hero-form small {
+            display: block;
+            margin-top: 15px;
+            font-size: 12px;
+            opacity: 0.7;
+            text-align: center;
+        }
+
+        .trust {
+            padding: 60px 0;
+            text-align: center;
+            background: white;
+        }
+        .trust h2 {
+            font-size: 32px;
+            margin-bottom: 45px;
+        }
+        .trust-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 25px;
+        }
+        .trust-item {
+            flex: 1;
+            background: #f8f9fc;
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .trust-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .process {
+            background: #f0f2f8;
+            padding: 70px 0;
+        }
+        .process h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+        }
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .step {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .step-number {
+            background: #ff6a00;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            margin: 0 auto 20px;
+        }
+
+        .benefits-list {
+            padding: 60px 0;
+            background: white;
+        }
+        .benefits-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .benefits-text {
+            flex: 1;
+        }
+        .benefits-text ul {
+            list-style: none;
+        }
+        .benefits-text li {
+            margin: 20px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .benefits-img {
+            flex: 1;
+        }
+        .benefits-img img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .reviews {
+            background: #f5f7fb;
+            padding: 70px 0;
+        }
+        .reviews h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 45px;
+        }
+        .review-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        .review {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            width: 320px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .review h4 {
+            margin-top: 15px;
+            color: #ff6a00;
+        }
+
+        .map-form {
+            padding: 60px 0;
+            background: #0a0f1c;
+            color: white;
+        }
+        .map-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .map {
+            flex: 1;
+            min-height: 350px;
+            background: #2c354a;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .final-form {
+            flex: 1;
+        }
+        .final-form input, .final-form button {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 50px;
+            border: none;
+        }
+
+        footer {
+            background: #03060c;
+            color: #aaa;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer-social {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .footer-social .social-icon {
+            background: rgba(255,255,255,0.2);
+        }
+        .footer-social .social-icon:hover {
+            background: #ff6a00;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .header-inner { flex-direction: column; text-align: center; }
+            .header-right { justify-content: center; }
+            .trust-grid, .steps { flex-direction: column; align-items: center; }
+            .hero-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">Chip<span>zone.pro</span></div>
+        <div class="header-right">
+            <div class="header-phone"><a href="tel:+73433459282">7 (343) 345-92-82</a></div>
+            <div class="social-icons">
+                <a href="https://t.me/Chipzonepro" target="_blank" class="social-icon" title="Telegram канал">
+                    <svg viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.6-1.38-.97-2.23-1.56-.99-.69-.35-1.07.22-1.69.15-.15 2.77-2.54 2.82-2.76.01-.03.02-.14-.06-.2-.08-.06-.2-.04-.28-.02-.12.02-2.02 1.28-2.85 1.81-.27.18-.52.27-.74.27-.24 0-.64-.13-.94-.23-.44-.15-.8-.24-.77-.52.02-.14.23-.29.63-.44 2.3-1 3.83-1.66 4.6-1.98 2.19-.92 2.65-1.08 2.94-1.08.07 0 .17.02.25.07.06.04.1.1.11.18.02.1-.01.2-.03.27z"/>
+                    </svg>
+                </a>
+                <a href="https://max.ru/join/SkT563EBTHNcrlf7pHYf4y2K3d-THoFDQh_OUV2uESY" target="_blank" class="social-icon" title="Max канал">
+                    <svg viewBox="0 0 24 24" fill="white">
+                        <path d="M20.5 3H3.5C2.67 3 2 3.67 2 4.5v15c0 .83.67 1.5 1.5 1.5h17c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM12 16.5c-2.48 0-4.5-2.02-4.5-4.5S9.52 7.5 12 7.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5zm0-7c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5z"/>
+                    </svg>
+                </a>
+            </div>
+            <button class="cta-btn" id="scrollToFormBtn">Записаться сейчас</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <h1>Чип-тюнинг <span>увеличение мощности до 35 процентов</span> и экономия топлива до 15 процентов</h1>
+            <p>Прошивка ECU по индивидуальному профилю на профессиональном диностенде. Гарантия результата.</p>
+            <div class="hero-benefits">
+                <div>Разгон быстрее на 2.1 секунды</div>
+                <div>Снижение расхода топлива</div>
+                <div>2 года гарантии</div>
+            </div>
+        </div>
+        <div class="hero-form" id="heroFormBlock">
+            <h3>Получите расчёт стоимости</h3>
+            <input type="text" placeholder="Ваше имя" id="calcName">
+            <input type="tel" placeholder="Телефон" id="calcPhone">
+            <input type="text" placeholder="Марка и модель авто" id="calcCar">
+            <button class="cta-btn" id="calcSubmitBtn">Рассчитать стоимость</button>
+            <small>Никакого спама. Точный ответ инженера.</small>
+        </div>
+    </div>
+</section>
+
+<section class="trust">
+    <div class="container">
+        <h2>Нам доверяют 850+ водителей</h2>
+        <div class="trust-grid">
+            <div class="trust-item">9 лет опыта</div>
+            <div class="trust-item">15-35 процентов прирост мощности</div>
+            <div class="trust-item">Лицензионное оборудование</div>
+            <div class="trust-item">Бесплатная коррекция прошивки</div>
+        </div>
+    </div>
+</section>
+
+<section class="process">
+    <div class="container">
+        <h2>Как мы работаем</h2>
+        <div class="steps">
+            <div class="step"><div class="step-number">1</div>Диагностика и замер сток</div>
+            <div class="step"><div class="step-number">2</div>Создание индивидуальной прошивки</div>
+            <div class="step"><div class="step-number">3</div>Загрузка и тест на стенде</div>
+            <div class="step"><div class="step-number">4</div>Контрольный заезд + чек-лист</div>
+        </div>
+    </div>
+</section>
+
+<section class="benefits-list">
+    <div class="container benefits-flex">
+        <div class="benefits-text">
+            <h2>Почувствуйте разницу с первого метра</h2>
+            <ul>
+                <li>Уверенные обгоны без кикдауна</li>
+                <li>Экономия 2-3 литра на трассе</li>
+                <li>Более отзывчивая педаль газа</li>
+                <li>Полное сохранение ресурса двигателя</li>
+            </ul>
+            <button class="cta-btn" style="margin-top:20px;" id="scrollToFinalFormBtn">Записаться на чип-тюнинг</button>
+        </div>
+        <div class="benefits-img">
+            <img src="https://placehold.co/600x400/2c2c2c/ff6a00?text=Диностенд+и+графики+мощности" alt="Диностенд">
+        </div>
+    </div>
+</section>
+
+<section class="reviews">
+    <div class="container">
+        <h2>Реальные отзывы с фото авто</h2>
+        <div class="review-cards">
+            <div class="review">5.0 — Audi A6 3.0 TDI. Расход упал на 1.8л, машина полетела. Спасибо команде! <h4>Михаил, Audi A6</h4></div>
+            <div class="review">5.0 — BMW X5. Пропали провалы при разгоне, обгон стал безопасным. Рекомендую! <h4>Денис, BMW X5</h4></div>
+            <div class="review">5.0 — Skoda Octavia RS. Мощность +35 л.с. Теперь едет как надо. Атмосфера сервиса топ. <h4>Илья, Octavia RS</h4></div>
+        </div>
+    </div>
+</section>
+
+<section class="map-form" id="finalFormBlock">
+    <div class="container map-grid">
+        <div class="map" id="map"></div>
+        <div class="final-form">
+            <h3>Приезжайте на бесплатную диагностику</h3>
+            <p><strong>Chipzone.pro</strong><br>ул. Шейнкмана, 73/1<br>Режим работы: 10:00 - 19:00</p>
+            <input type="text" placeholder="Ваше имя" id="appointName">
+            <input type="tel" placeholder="Телефон" id="appointPhone">
+            <input type="text" placeholder="Модель авто (опционально)" id="appointCar">
+            <button class="cta-btn" id="appointSubmitBtn">Записаться на диагностику</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Chipzone.pro | ОГРН 1234567890123 | ИНН 7712345678 | Политика конфиденциальности</p>
+    <div class="footer-social">
+        <a href="https://t.me/Chipzonepro" target="_blank" class="social-icon" title="Telegram канал">
+            <svg viewBox="0 0 24 24" fill="white">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.6-1.38-.97-2.23-1.56-.99-.69-.35-1.07.22-1.69.15-.15 2.77-2.54 2.82-2.76.01-.03.02-.14-.06-.2-.08-.06-.2-.04-.28-.02-.12.02-2.02 1.28-2.85 1.81-.27.18-.52.27-.74.27-.24 0-.64-.13-.94-.23-.44-.15-.8-.24-.77-.52.02-.14.23-.29.63-.44 2.3-1 3.83-1.66 4.6-1.98 2.19-.92 2.65-1.08 2.94-1.08.07 0 .17.02.25.07.06.04.1.1.11.18.02.1-.01.2-.03.27z"/>
+            </svg>
+        </a>
+        <a href="https://max.ru/join/SkT563EBTHNcrlf7pHYf4y2K3d-THoFDQh_OUV2uESY" target="_blank" class="social-icon" title="Max канал">
+            <svg viewBox="0 0 24 24" fill="white">
+                <path d="M20.5 3H3.5C2.67 3 2 3.67 2 4.5v15c0 .83.67 1.5 1.5 1.5h17c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM12 16.5c-2.48 0-4.5-2.02-4.5-4.5S9.52 7.5 12 7.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5zm0-7c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5z"/>
+            </svg>
+        </a>
+    </div>
+</footer>
+
+<script>
+    function smoothScrollToElement(elementId) {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+        const headerHeight = document.querySelector('.header').offsetHeight;
+        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementPosition - headerHeight - 20;
+        
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
+    }
+
+    document.getElementById('scrollToFormBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        smoothScrollToElement('heroFormBlock');
+    });
+    
+    document.getElementById('scrollToFinalFormBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        smoothScrollToElement('finalFormBlock');
+    });
+
+    ymaps.ready(initMap);
+    
+    function initMap() {
+        const officeCoords = [56.838611, 60.605556];
+        
+        const myMap = new ymaps.Map('map', {
+            center: officeCoords,
+            zoom: 17,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+        
+        const placemark = new ymaps.Placemark(officeCoords, {
+            hintContent: 'Chipzone.pro',
+            balloonContent: '<strong>Chipzone.pro</strong><br>г. Екатеринбург, ул. Шейнкмана, 73/1<br>Режим работы: 10:00 - 19:00'
+        }, {
+            preset: 'islands#redIcon',
+            iconColor: '#ff6a00'
+        });
+        
+        myMap.geoObjects.add(placemark);
+        
+        const circle = new ymaps.Circle([officeCoords, 100], {}, {
+            fillColor: '#ff6a0033',
+            strokeColor: '#ff6a00',
+            strokeWidth: 2
+        });
+        myMap.geoObjects.add(circle);
+    }
+
+    const YOUR_EMAIL = 'your@email.com';  // ЗАМЕНИТЕ НА ВАШУ ПОЧТУ
+    
+    function sendEmail(type, name, phone, car) {
+        const subject = encodeURIComponent(`Заявка на чип-тюнинг: ${type}`);
+        const body = encodeURIComponent(
+            `Тип заявки: ${type}\n` +
+            `Имя: ${name || 'Не указано'}\n` +
+            `Телефон: ${phone}\n` +
+            `Модель авто: ${car || 'Не указано'}\n` +
+            `\n---\nОтправлено с лендинга Chipzone.pro`
+        );
+        
+        window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+        alert('Откроется ваша почта. Проверьте письмо и нажмите "Отправить".');
+    }
+    
+    document.getElementById('calcSubmitBtn').addEventListener('click', () => {
+        const name = document.getElementById('calcName').value;
+        const phone = document.getElementById('calcPhone').value;
+        const car = document.getElementById('calcCar').value;
+        
+        if(!phone) { 
+            alert('Введите номер телефона'); 
+            return; 
+        }
+        
+        sendEmail('Расчет стоимости', name, phone, car);
+        
+        document.getElementById('calcName').value = '';
+        document.getElementById('calcPhone').value = '';
+        document.getElementById('calcCar').value = '';
+    });
+    
+    document.getElementById('appointSubmitBtn').addEventListener('click', () => {
+        const name = document.getElementById('appointName').value;
+        const phone = document.getElementById('appointPhone').value;
+        const car = document.getElementById('appointCar').value;
+        
+        if(!phone) { 
+            alert('Введите номер телефона'); 
+            return; 
+        }
+        
+        sendEmail('Запись на диагностику', name, phone, car);
+        
+        document.getElementById('appointName').value = '';
+        document.getElementById('appointPhone').value = '';
+        document.getElementById('appointCar').value = '';
+    });
+</script>
+</body>
+</html>
